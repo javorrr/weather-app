@@ -1,0 +1,125 @@
+:root {
+    --bg-start: #1e3a5f;
+    --bg-end: #3d7ea6;
+    --card: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 255, 255, 0.25);
+    --tile: rgba(255, 255, 255, 0.14);
+    --text: #f4f8fb;
+    --text-soft: #c9dbe8;
+    --accent: #ffb703;
+    --accent-hover: #ffc73a;
+    --input-bg: rgba(255, 255, 255, 0.18);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.weatherContainer {
+    background-color: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 600px;
+    min-height: 70vh;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.city {
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background-color: var(--input-bg);
+    color: var(--text);
+    height: 40px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+}
+
+.city::placeholder {
+    color: var(--text-soft);
+}
+
+.city:focus {
+    border-color: var(--accent);
+}
+
+.submitButton {
+    height: 40px;
+    width: 120px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--accent);
+    color: #1e3a5f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submitButton:hover {
+    background-color: var(--accent-hover);
+}
+
+.weatherIcon[src=""] {
+    display: none;
+}
+
+.weatherIcon {
+    width: 100px;
+}
+
+.temp-div {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.weatherInfo {
+    color: var(--text-soft);
+    text-transform: capitalize;
+}
+
+.hourlyForecast {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.hourlyItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 60px;
+    padding: 8px;
+    border-radius: 12px;
+    background-color: var(--tile);
+}
+
+.hourlyItem img {
+    width: 40px;
+    height: 40px;
+}
+
+.hourlyItem p {
+    margin: 0;
+}
